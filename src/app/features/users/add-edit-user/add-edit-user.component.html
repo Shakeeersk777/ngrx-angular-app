@@ -1,0 +1,6 @@
+<h1>{{screenType}} User Form</h1>
+
+<form [formGroup]="userForm">
+    <input type="text" formControlName="username">
+    <button (click)="onSubmit()">{{screenType}}</button>
+</form>

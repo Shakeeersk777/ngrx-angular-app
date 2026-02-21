@@ -1,0 +1,28 @@
+<h1>Manage Users</h1>
+
+<ng-container
+  [ngTemplateOutlet]="(loading$ | async) ? loaderTemp : dataTemp"
+></ng-container>
+
+<ng-template #loaderTemp>
+  <h1>Loading........</h1>
+</ng-template>
+
+<ng-template #dataTemp>
+  <div>
+    <h1 (click)="addUser()">Add</h1>
+  </div>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th colspan="2">Action</th>
+    </tr>
+    <tr *ngFor="let user of users$ | async; trackBy: trackByUserId">
+      <td>{{ user.id }}</td>
+      <td>{{ user.username }}</td>
+      <td (click)="onEdit(user.id)">Edit</td>
+      <td (click)="onDelete(user.id)">Delete</td>
+    </tr>
+  </table>
+</ng-template>
